@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="810" viewBox="0 0 720 810">
+<defs>
+ <linearGradient id="clay" x2="1" y2="1"><stop stop-color="#795949"/><stop offset=".55" stop-color="#b58c73"/><stop offset="1" stop-color="#d1b29b"/></linearGradient>
+ <linearGradient id="shade" x2="0" y2="1"><stop stop-color="#241a16" stop-opacity=".04"/><stop offset="1" stop-color="#211813" stop-opacity=".65"/></linearGradient>
+ <pattern id="grid" width="42" height="42" patternUnits="userSpaceOnUse"><path d="M42 0H0V42" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width=".7"/></pattern>
+ <clipPath id="photo"><path d="M0 410H720V810H0z"/></clipPath>
+</defs>
+<rect width="720" height="810" fill="url(#clay)"/>
+<rect width="720" height="810" fill="url(#grid)" opacity=".52"/>
+<path d="M530 374V302a80 80 0 0 1 160 0v72" fill="none" stroke="#f5eee3" stroke-opacity=".68" stroke-width="1.4"/>
+<path d="M543 374V303a67 67 0 0 1 134 0v71" fill="none" stroke="#f5eee3" stroke-opacity=".24" stroke-width="1"/>
+<text x="52" y="72" fill="#fff4e9" font-family="Arial,Helvetica,sans-serif" font-size="13" letter-spacing="3.2">MICHELANGE MATABARO</text>
+<text x="52" y="172" fill="#fff8ee" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="81" letter-spacing="-4">ARCHI</text>
+<text x="52" y="251" fill="#fff8ee" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="81" letter-spacing="-4">TECTURE</text>
+<text x="56" y="294" fill="#faeee2" font-family="Arial,Helvetica,sans-serif" font-size="12" letter-spacing="2.1">PORTFOLIO · KINSHASA · 2026</text>
+<path d="M52 326H668" stroke="#fff4e9" stroke-opacity=".58"/>
+<text x="55" y="363" fill="#fff4e9" font-family="Georgia,serif" font-size="17" font-style="italic">Espaces, matière, territoire.</text>
+<g clip-path="url(#photo)">
+ <svg x="0" y="410" width="720" height="400" viewBox="0 830 1440 800" preserveAspectRatio="xMidYMid slice"><image href="spreads/spread-14-left.jpg" x="0" y="0" width="1440" height="1620"/></svg>
+ <rect x="0" y="410" width="720" height="400" fill="url(#shade)"/>
+</g>
+<path d="M52 761H668" stroke="#fff4e9" stroke-opacity=".72"/>
+<text x="54" y="787" fill="#fff4e9" font-family="Arial,Helvetica,sans-serif" font-size="10" letter-spacing="2">ARCHITECTURE · PROJETS SÉLECTIONNÉS</text>
+<text x="665" y="787" text-anchor="end" fill="#fff4e9" font-family="Arial,Helvetica,sans-serif" font-size="11" letter-spacing="1">01 — 53</text>
+</svg>
