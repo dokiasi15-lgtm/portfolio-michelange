@@ -15,7 +15,7 @@ npm run dev
 npm run build
 ```
 
-La sortie de production est créée dans `dist/`. Le dépôt GitHub déploie cette sortie sur GitHub Pages avec son workflow Actions.
+La sortie de production est créée dans `dist/`. La configuration Pages actuelle sert aussi la racine du dépôt : `npm run build` met donc à jour l’entrée publique et les fichiers assemblés à la racine. `source-index.html` est le modèle HTML utilisé pour les prochains builds.
 
 ## Présentation
 

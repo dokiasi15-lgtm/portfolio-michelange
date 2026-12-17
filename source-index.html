@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#b9917f">
+    <meta name="description" content="Portfolio architectural de Michelange Matabaro, architecte et créateur de contenu.">
+    <title>Michelange Matabaro — Portfolio 2026</title>
+  </head>
+  <body>
+    <main id="app" class="studio">
+      <header class="topbar">
+        <button class="menu-toggle" id="menuButton" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button>
+        <span class="topbar-caption">PORTFOLIO D’ARCHITECTURE</span>
+        <span class="topbar-index">KINSHASA · 2026</span>
+      </header>
+      <section class="book-stage closed" id="bookStage" aria-label="Livre architectural interactif">
+        <canvas id="bookModel" aria-hidden="true"></canvas>
+        <div class="flipbook-host" id="flipbookHost" aria-label="Pages du portfolio"></div>
+        <div class="corner-hits" id="cornerHits">
+          <button class="corner prev" id="cornerPrev" aria-label="Tourner la page précédente"></button>
+          <button class="corner next" id="cornerNext" aria-label="Tourner la page suivante"></button>
+        </div>
+        <button class="open-book" id="openBook">Ouvrir le portfolio <span aria-hidden="true">↗</span></button>
+        <div class="page-loading" id="pageLoading" role="status">Préparation du livre…</div>
+      </section>
+      <footer class="bottombar">
+        <div class="progress-wrap"><span class="progress-label">PROGRESSION</span><div class="progress"><span id="progressFill"></span></div></div>
+        <div class="current-title" id="currentTitle">Couverture</div>
+        <div class="counter" id="counter">Couverture</div>
+        <div class="author-credit">MICHELANGE MATABARO</div>
+        <div class="arrows">
+          <button class="round" id="prevButton" aria-label="Page précédente">‹</button>
+          <button class="round" id="nextButton" aria-label="Page suivante">›</button>
+        </div>
+      </footer>
+      <div class="hint" id="hint">CLIQUEZ SUR LA COUVERTURE POUR OUVRIR · FLÈCHES ← →</div>
+    </main>
+    <button class="menu-scrim" id="menuScrim" aria-label="Fermer le menu"></button>
+    <aside class="portfolio-menu" id="portfolioMenu" aria-label="Menu du portfolio" aria-hidden="true">
+      <div class="menu-head"><span class="eyebrow">MICHELANGE MATABARO · 2026</span><button class="round menu-close" id="closeMenu" aria-label="Fermer le menu">×</button></div>
+      <p class="menu-title">Explorer<br><em>le portfolio.</em></p>
+      <button class="menu-link" id="exploreButton">Projets & exploration <span>↗</span></button>
+      <button class="menu-link" id="tocButton" aria-haspopup="dialog">Sommaire <span>01—53</span></button>
+      <label class="menu-page" for="pageInput">Aller à une page <span><input id="pageInput" type="number" min="2" max="53" value="2" inputmode="numeric" aria-label="Numéro de page du portfolio"><button id="goPage">OK</button></span></label>
+      <div class="menu-section"><span class="eyebrow">AMBIANCE</span><button class="menu-link" id="musicButton" aria-pressed="false">♫ Musique <span id="musicStatus">choisir</span></button><div class="music-options"><button id="playLaufey">Écouter Falling Behind · Laufey</button><label for="musicFile">Choisir un fichier audio…</label><input id="musicFile" type="file" accept="audio/*,.mp3,.m4a,.aac,.wav,.ogg,.flac,.opus"></div><button class="menu-link" id="themeButton" aria-label="Changer de thème">Thème · argile <span>◐</span></button></div>
+      <div class="menu-section menu-reading"><span class="eyebrow">LECTURE</span><button class="menu-link" id="homeButton">Retour à la couverture <span>⌂</span></button><div class="menu-tools"><button class="control" id="zoomOut" aria-label="Réduire le livre">−</button><button class="control" id="zoomIn" aria-label="Agrandir le livre">+</button><button class="control" id="fullButton">Plein écran</button></div></div>
+      <audio id="portfolioAudio" loop preload="none"></audio>
+      <div class="menu-foot">ARCHITECTURE · ESPACES · MATIÈRES</div>
+    </aside>
+    <div class="toc-panel" id="tocPanel" role="dialog" aria-modal="true" aria-labelledby="tocTitle">
+      <div class="toc-box">
+        <div class="toc-head"><div><span class="eyebrow">MICHELANGE MATABARO · 2026</span><h2 id="tocTitle">Sommaire</h2></div><button class="round close-toc" id="closeToc" aria-label="Fermer le sommaire">×</button></div>
+        <nav class="toc-list" id="tocList"></nav>
+      </div>
+    </div>
+    <section class="explore-panel" id="explorePanel" role="dialog" aria-modal="true" aria-labelledby="exploreTitle" aria-hidden="true">
+      <div class="explore-head">
+        <a class="explore-kicker" href="#" id="exploreHome">MICHELANGE MATABARO <span>· CARNET D’EXPLORATION</span></a>
+        <button class="explore-close" id="closeExplore" aria-label="Fermer l’exploration">×</button>
+      </div>
+      <div class="explore-intro">
+        <div><span class="eyebrow">QUATRE PROJETS · UNE INVITATION À REGARDER</span><h1 id="exploreTitle">Entrer dans<br><em>les espaces.</em></h1></div>
+        <p>Parcourez les intentions, les images et les lieux du portfolio. Ouvrez une maquette pour tourner autour d’une lecture volumétrique, puis retrouvez le dossier original.</p>
+      </div>
+      <div class="chapter-rail" id="chapterRail" aria-label="Projets à explorer"></div>
+      <div class="explore-foot"><span>FAIRE DÉFILER POUR EXPLORER</span><span>PORTFOLIO ARCHITECTURAL · 2026</span></div>
+    </section>
+    <section class="volume-panel" id="volumePanel" role="dialog" aria-modal="true" aria-labelledby="volumeTitle" aria-hidden="true">
+      <header class="volume-head"><div><span class="eyebrow" id="volumeEyebrow">LECTURE VOLUMÉTRIQUE</span><h2 id="volumeTitle">Maquette exploratoire</h2></div><button class="explore-close" id="closeVolume" aria-label="Fermer la maquette 3D">×</button></header>
+      <div class="volume-stage" id="volumeStage"><canvas id="volumeCanvas" aria-label="Maquette architecturale 3D manipulable"></canvas><div class="volume-caption" id="volumeCaption">Faites glisser pour tourner · molette pour rapprocher</div><div class="volume-controls"><button class="control" id="resetVolume">Réinitialiser la vue</button><button class="control" id="spinVolume" aria-pressed="true">Rotation · active</button></div></div>
+      <div class="volume-note"><span>MAQUETTE DE LECTURE</span><p>Interprétation volumétrique indicative à partir des vues du portfolio. Elle aide à lire les volumes et ne remplace pas un modèle technique original.</p></div>
+      <div class="volume-actions"><button class="control" id="volumePrevious">← Projet précédent</button><button class="control" id="volumeOpenBook">Ouvrir le dossier dans le livre ↗</button><button class="control" id="volumeNext">Projet suivant →</button></div>
+    </section>
+    <noscript>Cette expérience de livre nécessite JavaScript activé.</noscript>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
+

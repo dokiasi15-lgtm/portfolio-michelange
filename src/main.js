@@ -5,7 +5,7 @@ import * as THREE from "three";
 const BASE = import.meta.env.BASE_URL;
 const ASSET = BASE + "assets/";
 const SOURCE_PAGE_COUNT = 53;
-const desktopSlides = import.meta.glob("../assets/page-*.jpg", { eager: true, query: "?url", import: "default" });
+const desktopSlides = import.meta.glob("../assets/page-[0-9][0-9].jpg", { eager: true, query: "?url", import: "default" });
 const titles = {
   2: "Contenus",
   3: "À propos",
