@@ -10,21 +10,9 @@
   <body>
     <main id="app" class="studio">
       <header class="topbar">
-        <a class="brand" href="#" id="brandHome" aria-label="Retour à la couverture">
-          <span>Michelange Matabaro</span>
-          <small>Portfolio architectural · 2026</small>
-        </a>
-        <div class="tools">
-          <button class="control explore-trigger" id="exploreButton">Exploration</button>
-          <button class="control" id="tocButton" aria-haspopup="dialog">Sommaire</button>
-          <label class="direct-page" for="pageInput">Page <input id="pageInput" type="number" min="2" max="53" value="2" inputmode="numeric" aria-label="Numéro de page du portfolio"><button class="control small" id="goPage">Accéder</button></label>
-          <button class="control mood-button" id="musicButton" aria-pressed="false">♫ Jazz · écouter</button>
-          <button class="control mood-button" id="themeButton" aria-label="Changer de thème">Thème · argile</button>
-          <button class="control" id="homeButton">Couverture</button>
-          <button class="control" id="zoomOut" aria-label="Réduire le livre">−</button>
-          <button class="control" id="zoomIn" aria-label="Agrandir le livre">+</button>
-          <button class="control" id="fullButton">Plein écran</button>
-        </div>
+        <button class="menu-toggle" id="menuButton" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button>
+        <span class="topbar-caption">PORTFOLIO D’ARCHITECTURE</span>
+        <span class="topbar-index">KINSHASA · 2026</span>
       </header>
       <section class="book-stage closed" id="bookStage" aria-label="Livre architectural interactif">
         <canvas id="bookModel" aria-hidden="true"></canvas>
@@ -40,6 +28,7 @@
         <div class="progress-wrap"><span class="progress-label">PROGRESSION</span><div class="progress"><span id="progressFill"></span></div></div>
         <div class="current-title" id="currentTitle">Couverture</div>
         <div class="counter" id="counter">Couverture</div>
+        <div class="author-credit">MICHELANGE MATABARO</div>
         <div class="arrows">
           <button class="round" id="prevButton" aria-label="Page précédente">‹</button>
           <button class="round" id="nextButton" aria-label="Page suivante">›</button>
@@ -47,6 +36,18 @@
       </footer>
       <div class="hint" id="hint">CLIQUEZ SUR LA COUVERTURE POUR OUVRIR · FLÈCHES ← →</div>
     </main>
+    <button class="menu-scrim" id="menuScrim" aria-label="Fermer le menu"></button>
+    <aside class="portfolio-menu" id="portfolioMenu" aria-label="Menu du portfolio" aria-hidden="true">
+      <div class="menu-head"><span class="eyebrow">MICHELANGE MATABARO · 2026</span><button class="round menu-close" id="closeMenu" aria-label="Fermer le menu">×</button></div>
+      <p class="menu-title">Explorer<br><em>le portfolio.</em></p>
+      <button class="menu-link" id="exploreButton">Projets & exploration <span>↗</span></button>
+      <button class="menu-link" id="tocButton" aria-haspopup="dialog">Sommaire <span>01—53</span></button>
+      <label class="menu-page" for="pageInput">Aller à une page <span><input id="pageInput" type="number" min="2" max="53" value="2" inputmode="numeric" aria-label="Numéro de page du portfolio"><button id="goPage">OK</button></span></label>
+      <div class="menu-section"><span class="eyebrow">AMBIANCE</span><button class="menu-link" id="musicButton" aria-pressed="false">♫ Musique <span id="musicStatus">choisir</span></button><div class="music-options"><button id="playLaufey">Écouter Falling Behind · Laufey</button><label for="musicFile">Choisir un fichier audio…</label><input id="musicFile" type="file" accept="audio/*,.mp3,.m4a,.aac,.wav,.ogg,.flac,.opus"></div><button class="menu-link" id="themeButton" aria-label="Changer de thème">Thème · argile <span>◐</span></button></div>
+      <div class="menu-section menu-reading"><span class="eyebrow">LECTURE</span><button class="menu-link" id="homeButton">Retour à la couverture <span>⌂</span></button><div class="menu-tools"><button class="control" id="zoomOut" aria-label="Réduire le livre">−</button><button class="control" id="zoomIn" aria-label="Agrandir le livre">+</button><button class="control" id="fullButton">Plein écran</button></div></div>
+      <audio id="portfolioAudio" loop preload="none"></audio>
+      <div class="menu-foot">ARCHITECTURE · ESPACES · MATIÈRES</div>
+    </aside>
     <div class="toc-panel" id="tocPanel" role="dialog" aria-modal="true" aria-labelledby="tocTitle">
       <div class="toc-box">
         <div class="toc-head"><div><span class="eyebrow">MICHELANGE MATABARO · 2026</span><h2 id="tocTitle">Sommaire</h2></div><button class="round close-toc" id="closeToc" aria-label="Fermer le sommaire">×</button></div>
