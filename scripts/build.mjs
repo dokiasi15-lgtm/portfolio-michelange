@@ -19,10 +19,18 @@ const rootHtml = readFileSync(resolve(dist, "index.html"), "utf8")
 writeFileSync(resolve(root, "index.html"), rootHtml);
 const builtAssets = resolve(dist, "assets");
 const rootBuildAssets = resolve(root, "assets/build");
+const distBuildAssets = resolve(dist, "assets/build");
 mkdirSync(rootBuildAssets, { recursive: true });
+mkdirSync(distBuildAssets, { recursive: true });
 for (const name of readdirSync(builtAssets)) {
   const isEntry = /^index-.*\.(?:css|js)$/.test(name);
   const isPage = /^page-\d{2}-[A-Za-z0-9_-]+\.jpg$/.test(name);
-  if (isEntry) copyFileSync(resolve(builtAssets, name), resolve(rootBuildAssets, name));
+  if (isEntry) {
+    copyFileSync(resolve(builtAssets, name), resolve(rootBuildAssets, name));
+    copyFileSync(resolve(builtAssets, name), resolve(distBuildAssets, name));
+  }
   if (isPage) copyFileSync(resolve(builtAssets, name), resolve(root, "assets", name));
 }
+const distHtml = readFileSync(resolve(dist, "index.html"), "utf8")
+  .replaceAll("/portfolio-michelange/assets/index-", "/portfolio-michelange/assets/build/index-");
+writeFileSync(resolve(dist, "index.html"), distHtml);
