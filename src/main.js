@@ -224,13 +224,13 @@ let zoom = 1;
 function startPageBook() {
   try {
     pageFlip = new PageFlip(host, {
-      width: mobilePages ? 400 : 560,
-      height: mobilePages ? 450 : 396,
+      width: mobilePages ? Math.max(280, window.innerWidth) : 560,
+      height: mobilePages ? Math.max(315, window.innerHeight) : 396,
       size: "stretch",
       minWidth: mobilePages ? 280 : 420,
-      maxWidth: mobilePages ? 520 : 900,
+      maxWidth: mobilePages ? Math.max(280, window.innerWidth) : 900,
       minHeight: mobilePages ? 315 : 297,
-      maxHeight: mobilePages ? 640 : 636,
+      maxHeight: mobilePages ? Math.max(315, window.innerHeight) : 636,
       maxShadowOpacity: 0.38,
       flippingTime: 850,
       drawShadow: true,
@@ -368,7 +368,7 @@ function addFallbackCover() {
   if (stage.querySelector(".cover-fallback")) return;
   const fallback = document.createElement("img");
   fallback.className = "cover-fallback";
-  fallback.src = ASSET + "cover-mobile.svg";
+  fallback.src = ASSET + "cover-final.svg";
   fallback.alt = "Couverture architecturale de Michelange Matabaro, portfolio 2026";
   stage.prepend(fallback);
 }
@@ -444,7 +444,7 @@ leftCover.visible = false;
 rightCover.visible = false;
 
 const textureLoader = new THREE.TextureLoader();
-const coverTexture = textureLoader.load(ASSET + "cover-mobile.svg", function () {
+const coverTexture = textureLoader.load(ASSET + "cover-final.svg", function () {
   coverTexture.colorSpace = THREE.SRGBColorSpace;
   coverTexture.anisotropy = renderer.capabilities.getMaxAnisotropy();
 });
