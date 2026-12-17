@@ -486,12 +486,13 @@ function resizeScene() {
   renderer.setSize(width, height, false);
   camera.aspect = aspect;
   const portrait = aspect < 1.1;
-  const desiredWidth = portrait ? pageW * 1.15 : pageW * 2.13;
-  const desiredHeight = pageH * 1.22;
+  coverGroup.scale.x = portrait ? Math.min(1, aspect / (pageW / pageH)) : 1;
+  const desiredWidth = portrait ? pageW * coverGroup.scale.x * 1.05 : pageW * 2.13;
+  const desiredHeight = pageH * (portrait ? 1.08 : 1.22);
   const fovRadians = (camera.fov * Math.PI) / 180;
   const distanceForHeight = desiredHeight / (2 * Math.tan(fovRadians / 2));
   const distanceForWidth = desiredWidth / (2 * aspect * Math.tan(fovRadians / 2));
-  camera.position.set(0, 0, Math.max(distanceForHeight, distanceForWidth) * 1.05);
+  camera.position.set(0, 0, (portrait ? distanceForHeight : Math.max(distanceForHeight, distanceForWidth)) * 1.02);
   camera.lookAt(0, 0, 0);
   camera.updateProjectionMatrix();
 }
