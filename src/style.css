@@ -79,3 +79,23 @@ body[data-theme="night"] .book-page{filter:sepia(.11) brightness(.92)}
 }
 @media(max-width:760px){.explore-panel{padding:18px 14px}.explore-intro{display:block;margin:22px 0 18px}.explore-intro p{width:auto;max-width:520px;margin:14px 0 0;font-size:12px}.chapter-rail{margin-inline:-4px;gap:12px}.chapter-card{flex-basis:min(79vw,320px);max-height:none}.chapter-content{padding:15px}.explore-foot{font-size:8px}.volume-panel{padding:14px;gap:10px}.volume-stage{min-height:44vh}.volume-note{display:block}.volume-note p{margin-top:6px}.volume-actions{flex-wrap:wrap}.volume-actions .control{flex:1;min-width:130px}.mood-button{font-size:0!important;min-width:34px;position:relative}.mood-button::first-letter{font-size:15px}.explore-trigger{font-size:9px!important}}
 
+/* Mobile reading is an edge-to-edge app-like canvas from the closed cover through every page turn. */
+@media(max-width:760px){
+ html,body,#app{width:100%;height:100%;min-height:100%;overflow:hidden}
+ .studio{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;min-height:0;display:block;padding:0;overflow:hidden}
+ .book-stage{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;aspect-ratio:auto;perspective:1900px}
+ #bookModel{width:100%;height:100%}
+ .flipbook-host{inset:0;width:100%;height:100%;max-width:100vw;max-height:100dvh}
+ #flipbookHost .stf__parent{max-width:100vw!important;max-height:100dvh!important}
+ .topbar{position:absolute;z-index:6;top:calc(env(safe-area-inset-top, 0px) + 8px);left:12px;right:12px;min-height:38px;pointer-events:none}
+ .topbar>*{pointer-events:auto}
+ .topbar-caption,.topbar-index{font-size:8px;letter-spacing:.12em;text-shadow:0 1px 8px #24171099}
+ .menu-toggle{width:38px;height:38px;backdrop-filter:blur(8px);background:#2b211b75}
+ .bottombar{position:absolute;z-index:6;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom, 0px) + 8px);min-height:40px;padding:0;pointer-events:none;text-shadow:0 1px 8px #24171099}
+ .bottombar>*{pointer-events:auto}
+ .author-credit{display:none}
+ .hint{bottom:calc(env(safe-area-inset-bottom, 0px) + 58px);max-width:90vw;text-shadow:0 1px 8px #24171099}
+ .cover-fallback{width:auto;height:auto;max-width:100vw;max-height:100dvh;object-fit:contain;box-shadow:none;border-radius:0}
+ .book-page img{object-fit:contain}
+}
+
