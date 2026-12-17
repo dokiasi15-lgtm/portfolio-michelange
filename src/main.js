@@ -487,6 +487,7 @@ function resizeScene() {
   camera.aspect = aspect;
   const portrait = aspect < 1.1;
   coverGroup.scale.x = portrait ? Math.min(1, aspect / (pageW / pageH)) : 1;
+  coverGroup.position.x = -(pageW * coverGroup.scale.x) / 2;
   const desiredWidth = portrait ? pageW * coverGroup.scale.x * 1.05 : pageW * 2.13;
   const desiredHeight = pageH * (portrait ? 1.08 : 1.22);
   const fovRadians = (camera.fov * Math.PI) / 180;
