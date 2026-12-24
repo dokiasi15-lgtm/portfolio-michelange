@@ -762,11 +762,6 @@ function addVolumeGround() {
   ground.position.y = -0.18;
   ground.receiveShadow = true;
   volumeWorld.add(ground);
-  const grid = new THREE.GridHelper(20, 20, 0x947f6d, 0x8b7a6d);
-  grid.position.y = -0.15;
-  grid.material.transparent = true;
-  grid.material.opacity = 0.18;
-  volumeWorld.add(grid);
 }
 function buildHospitalModel() {
   const brick = material(0xa86f51), plaster = material(0xe4d7c5), glass = material(0x789394, 0.31, 0.12), dark = material(0x443b35);
@@ -1057,7 +1052,7 @@ function resizeVolume() {
   if (!volumeRenderer || !volumePanel.classList.contains("open")) return;
   const rect = document.getElementById("volumeStage").getBoundingClientRect();
   if (!rect.width || !rect.height) return;
-  volumeRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+  volumeRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
   volumeRenderer.setSize(rect.width, rect.height, false);
   volumeCamera.aspect = rect.width / rect.height;
   volumeCamera.updateProjectionMatrix();
@@ -1066,19 +1061,33 @@ function ensureVolumeRenderer() {
   if (volumeRenderer) return true;
   try {
     volumeRenderer = new THREE.WebGLRenderer({ canvas: document.getElementById("volumeCanvas"), alpha: true, antialias: true, powerPreference: "low-power" });
-    volumeRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+    volumeRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+    volumeRenderer.outputColorSpace = THREE.SRGBColorSpace;
+    volumeRenderer.toneMapping = THREE.ACESFilmicToneMapping;
+    volumeRenderer.toneMappingExposure = 1.08;
+    volumeRenderer.setClearColor(0x000000, 0);
     volumeRenderer.shadowMap.enabled = true;
     volumeRenderer.shadowMap.type = THREE.PCFSoftShadowMap;
     volumeScene = new THREE.Scene();
     volumeCamera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
     volumeCamera.position.set(8.8, 7, volumeDistance);
     volumeCamera.lookAt(0, 0.9, 0);
-    volumeScene.add(new THREE.HemisphereLight(0xffead4, 0x45403a, 2.15));
-    const light = new THREE.DirectionalLight(0xfff0d8, 3.3);
+    volumeScene.add(new THREE.HemisphereLight(0xffead4, 0x45403a, 1.7));
+    const light = new THREE.DirectionalLight(0xfff0d8, 3.1);
     light.position.set(-5, 10, 7);
     light.castShadow = true;
+    light.shadow.mapSize.set(2048, 2048);
+    light.shadow.camera.left = -14;
+    light.shadow.camera.right = 14;
+    light.shadow.camera.top = 14;
+    light.shadow.camera.bottom = -14;
+    light.shadow.camera.near = 0.5;
+    light.shadow.camera.far = 32;
+    light.shadow.bias = -0.00025;
+    light.shadow.normalBias = 0.025;
+    light.shadow.radius = 3;
     volumeScene.add(light);
-    const fill = new THREE.DirectionalLight(0x9fb5b0, 1.5);
+    const fill = new THREE.DirectionalLight(0x9fb5b0, 1.2);
     fill.position.set(7, 4, -5);
     volumeScene.add(fill);
     volumeWorld = new THREE.Group();
