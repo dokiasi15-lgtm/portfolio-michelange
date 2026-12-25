@@ -829,7 +829,7 @@ function buildNovaModel() {
   const pavingB = material(0xa98f78, 0.94);
 
   // Raised site and a paved public forecourt matching the frontal project render.
-  makeVolumeBox(volumeWorld, 0, 0.02, 0, 18, 0.25, 12, soil);
+  makeVolumeBox(volumeWorld, 0, 0.02, 0, 18, 0.25, 16, soil);
   makeVolumeBox(volumeWorld, 0, 0.18, -0.25, 15.8, 0.12, 7.2, concrete);
   for (let row = 0; row < 5; row += 1) {
     for (let col = 0; col < 17; col += 1) {
@@ -907,14 +907,25 @@ function buildNovaModel() {
       makeVolumeBox(volumeWorld, x + 0.49, 1.08, 2.99, 0.055, 1.28, 0.08, frame);
       makeVolumeBox(volumeWorld, x, 1.68, 2.99, 1.02, 0.045, 0.08, frame);
     }
-    for (let col = 0; col < 13; col += 1) {
+    // Open triangular terracotta lattice, matching the Lukasa-inspired screen in the project views.
+    for (let col = 0; col < 12; col += 1) {
       const x = side < 0 ? -6.55 + col * 0.48 : 0.79 + col * 0.48;
       if (side < 0 && x > -2.65) continue;
       if (side > 0 && x > 6.55) continue;
       for (let row = 0; row < 4; row += 1) {
-        const offset = (row % 2) * 0.15;
-        const block = makeVolumeBox(volumeWorld, x + offset, 2.08 + row * 0.33, 3.065, 0.27, 0.22, 0.09, row % 2 ? mortar : brick);
-        block.rotation.z = ((col + row) % 2 ? 1 : -1) * 0.035;
+        const left = x + (row % 2) * 0.12;
+        const y = 2.12 + row * 0.29;
+        const right = left + 0.42;
+        const apexX = left + 0.21;
+        const apexY = y + 0.28;
+        const z = 3.09;
+        makeVolumeBeam(volumeWorld, [left, y, z], [right, y, z], 0.028, mortar);
+        makeVolumeBeam(volumeWorld, [left, y, z], [apexX, apexY, z], 0.028, brick);
+        makeVolumeBeam(volumeWorld, [apexX, apexY, z], [right, y, z], 0.028, brick);
+        if ((col + row) % 2 === 0) {
+          makeVolumeBeam(volumeWorld, [left + 0.21, y, z], [left + 0.105, y + 0.14, z], 0.018, mortar);
+          makeVolumeBeam(volumeWorld, [left + 0.21, y, z], [left + 0.315, y + 0.14, z], 0.018, mortar);
+        }
       }
     }
     for (let i = 0; i < 6; i += 1) {
@@ -941,12 +952,41 @@ function buildNovaModel() {
   }
   for (const x of [-7.8, -6.65, 6.65, 7.8]) {
     makeVolumeCylinder(volumeWorld, x, 0.93, -2.6, 0.08, 1.35, material(0x655344, 0.9));
-    const canopy = new THREE.Mesh(new THREE.SphereGeometry(0.72, 12, 10), material(0x617255, 0.95));
+    const canopy = new THREE.Mesh(new THREE.ConeGeometry(0.58, 1.9, 12), material(0x617255, 0.95));
     canopy.position.set(x, 1.95, -2.6);
-    canopy.scale.set(1.0, 1.28, 0.92);
+    canopy.scale.set(0.82, 1.2, 0.82);
     canopy.castShadow = true;
     volumeWorld.add(canopy);
   }
+  // Tall cypress accents frame the entrance, as in the exterior perspectives.
+  for (const x of [-3.55, 3.55]) {
+    makeVolumeCylinder(volumeWorld, x, 1.1, 4.42, 0.055, 2.2, material(0x5c5143, 0.94));
+    const cypress = new THREE.Mesh(new THREE.ConeGeometry(0.32, 2.55, 10), material(0x405b43, 0.96));
+    cypress.position.set(x, 2.45, 4.42);
+    cypress.scale.x = 0.72;
+    cypress.castShadow = true;
+    volumeWorld.add(cypress);
+  }
+
+  // Shallow reflecting basin in the forecourt, echoing the water feature in the perspective views.
+  const basinStone = material(0xaaa294, 0.82);
+  const basinWater = new THREE.MeshPhysicalMaterial({ color: 0x6f9292, roughness: 0.16, metalness: 0.12, transparent: true, opacity: 0.82 });
+  makeVolumeBox(volumeWorld, 0, 0.12, 6.55, 7.4, 0.24, 2.0, basinStone);
+  const waterSurface = new THREE.Mesh(new THREE.PlaneGeometry(7.05, 1.68), basinWater);
+  waterSurface.rotation.x = -Math.PI / 2;
+  waterSurface.position.set(0, 0.25, 6.55);
+  volumeWorld.add(waterSurface);
+  for (const side of [-1, 1]) {
+    const jet = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(side * 1.55, 0.27, 6.55),
+      new THREE.Vector3(side * 1.05, 0.78, 6.55),
+      new THREE.Vector3(side * 0.45, 0.32, 6.55)
+    ]);
+    const stream = new THREE.Mesh(new THREE.TubeGeometry(jet, 16, 0.025, 6, false), basinWater);
+    stream.castShadow = true;
+    volumeWorld.add(stream);
+  }
+
   // Small site details give the model a human scale and a more complete frontage.
   const wood = material(0x71533d, 0.83);
   const warmMetal = material(0x4b4942, 0.62, 0.34);
