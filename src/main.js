@@ -762,11 +762,6 @@ function addVolumeGround() {
   ground.position.y = -0.18;
   ground.receiveShadow = true;
   volumeWorld.add(ground);
-  const grid = new THREE.GridHelper(20, 20, 0x947f6d, 0x8b7a6d);
-  grid.position.y = -0.15;
-  grid.material.transparent = true;
-  grid.material.opacity = 0.18;
-  volumeWorld.add(grid);
 }
 function buildHospitalModel() {
   const brick = material(0xa86f51), plaster = material(0xe4d7c5), glass = material(0x789394, 0.31, 0.12), dark = material(0x443b35);
@@ -834,7 +829,7 @@ function buildNovaModel() {
   const pavingB = material(0xa98f78, 0.94);
 
   // Raised site and a paved public forecourt matching the frontal project render.
-  makeVolumeBox(volumeWorld, 0, 0.02, 0, 18, 0.25, 12, soil);
+  makeVolumeBox(volumeWorld, 0, 0.02, 0, 18, 0.25, 16, soil);
   makeVolumeBox(volumeWorld, 0, 0.18, -0.25, 15.8, 0.12, 7.2, concrete);
   for (let row = 0; row < 5; row += 1) {
     for (let col = 0; col < 17; col += 1) {
@@ -844,10 +839,48 @@ function buildNovaModel() {
     }
   }
 
-  // Long brick wings and an elevated, folded roof frame.
+  // Main public wing and entrance portal.
   makeVolumeBox(volumeWorld, -4.15, 1.35, -0.2, 5.5, 2.25, 6.25, brick);
   makeVolumeBox(volumeWorld, 4.15, 1.35, -0.2, 5.5, 2.25, 6.25, brick);
   makeVolumeBox(volumeWorld, 0, 1.35, -0.35, 3.2, 2.25, 6.35, concrete);
+
+  // Side wings wrap a triangular central courtyard, following the project plan.
+  function addCourtyardWing(start, end, side) {
+    const dx = end[0] - start[0];
+    const dz = end[1] - start[1];
+    const length = Math.hypot(dx, dz);
+    const angle = -Math.atan2(dz, dx);
+    const group = new THREE.Group();
+    group.position.set((start[0] + end[0]) * 0.5, 0, (start[1] + end[1]) * 0.5);
+    group.rotation.y = angle;
+    const wall = new THREE.Mesh(new THREE.BoxGeometry(length, 2.45, 2.55), brick);
+    wall.position.y = 1.38;
+    wall.castShadow = true;
+    wall.receiveShadow = true;
+    group.add(wall);
+    const roof = new THREE.Mesh(new THREE.BoxGeometry(length + 0.24, 0.18, 2.9), roofMat);
+    roof.position.y = 2.69;
+    roof.castShadow = true;
+    roof.receiveShadow = true;
+    group.add(roof);
+    for (let bay = 0; bay < 6; bay += 1) {
+      const x = -length * 0.38 + bay * length * 0.152;
+      const pane = new THREE.Mesh(new THREE.BoxGeometry(0.92, 1.22, 0.045), glass);
+      pane.position.set(x, 1.08, side * 1.295);
+      group.add(pane);
+      for (const frameX of [-0.49, 0.49]) {
+        const mullionBar = new THREE.Mesh(new THREE.BoxGeometry(0.055, 1.3, 0.075), frame);
+        mullionBar.position.set(x + frameX, 1.08, side * 1.32);
+        group.add(mullionBar);
+      }
+      const sill = new THREE.Mesh(new THREE.BoxGeometry(1.02, 0.06, 0.08), frame);
+      sill.position.set(x, 0.43, side * 1.32);
+      group.add(sill);
+    }
+    volumeWorld.add(group);
+  }
+  addCourtyardWing([-6.75, 2.8], [0, -5.5], 1);
+  addCourtyardWing([6.75, 2.8], [0, -5.5], -1);
   const roofShape = new THREE.Shape();
   roofShape.moveTo(-7.1, 2.6);
   roofShape.lineTo(0, 4.2);
@@ -912,14 +945,25 @@ function buildNovaModel() {
       makeVolumeBox(volumeWorld, x + 0.49, 1.08, 2.99, 0.055, 1.28, 0.08, frame);
       makeVolumeBox(volumeWorld, x, 1.68, 2.99, 1.02, 0.045, 0.08, frame);
     }
-    for (let col = 0; col < 13; col += 1) {
+    // Open triangular terracotta lattice, matching the Lukasa-inspired screen in the project views.
+    for (let col = 0; col < 12; col += 1) {
       const x = side < 0 ? -6.55 + col * 0.48 : 0.79 + col * 0.48;
       if (side < 0 && x > -2.65) continue;
       if (side > 0 && x > 6.55) continue;
       for (let row = 0; row < 4; row += 1) {
-        const offset = (row % 2) * 0.15;
-        const block = makeVolumeBox(volumeWorld, x + offset, 2.08 + row * 0.33, 3.065, 0.27, 0.22, 0.09, row % 2 ? mortar : brick);
-        block.rotation.z = ((col + row) % 2 ? 1 : -1) * 0.035;
+        const left = x + (row % 2) * 0.12;
+        const y = 2.12 + row * 0.29;
+        const right = left + 0.42;
+        const apexX = left + 0.21;
+        const apexY = y + 0.28;
+        const z = 3.09;
+        makeVolumeBeam(volumeWorld, [left, y, z], [right, y, z], 0.028, mortar);
+        makeVolumeBeam(volumeWorld, [left, y, z], [apexX, apexY, z], 0.028, brick);
+        makeVolumeBeam(volumeWorld, [apexX, apexY, z], [right, y, z], 0.028, brick);
+        if ((col + row) % 2 === 0) {
+          makeVolumeBeam(volumeWorld, [left + 0.21, y, z], [left + 0.105, y + 0.14, z], 0.018, mortar);
+          makeVolumeBeam(volumeWorld, [left + 0.21, y, z], [left + 0.315, y + 0.14, z], 0.018, mortar);
+        }
       }
     }
     for (let i = 0; i < 6; i += 1) {
@@ -946,12 +990,41 @@ function buildNovaModel() {
   }
   for (const x of [-7.8, -6.65, 6.65, 7.8]) {
     makeVolumeCylinder(volumeWorld, x, 0.93, -2.6, 0.08, 1.35, material(0x655344, 0.9));
-    const canopy = new THREE.Mesh(new THREE.SphereGeometry(0.72, 12, 10), material(0x617255, 0.95));
+    const canopy = new THREE.Mesh(new THREE.ConeGeometry(0.58, 1.9, 12), material(0x617255, 0.95));
     canopy.position.set(x, 1.95, -2.6);
-    canopy.scale.set(1.0, 1.28, 0.92);
+    canopy.scale.set(0.82, 1.2, 0.82);
     canopy.castShadow = true;
     volumeWorld.add(canopy);
   }
+  // Tall cypress accents frame the entrance, as in the exterior perspectives.
+  for (const x of [-3.55, 3.55]) {
+    makeVolumeCylinder(volumeWorld, x, 1.1, 4.42, 0.055, 2.2, material(0x5c5143, 0.94));
+    const cypress = new THREE.Mesh(new THREE.ConeGeometry(0.32, 2.55, 10), material(0x405b43, 0.96));
+    cypress.position.set(x, 2.45, 4.42);
+    cypress.scale.x = 0.72;
+    cypress.castShadow = true;
+    volumeWorld.add(cypress);
+  }
+
+  // Shallow reflecting basin in the forecourt, echoing the water feature in the perspective views.
+  const basinStone = material(0xaaa294, 0.82);
+  const basinWater = new THREE.MeshPhysicalMaterial({ color: 0x6f9292, roughness: 0.16, metalness: 0.12, transparent: true, opacity: 0.82 });
+  makeVolumeBox(volumeWorld, 0, 0.12, 6.55, 7.4, 0.24, 2.0, basinStone);
+  const waterSurface = new THREE.Mesh(new THREE.PlaneGeometry(7.05, 1.68), basinWater);
+  waterSurface.rotation.x = -Math.PI / 2;
+  waterSurface.position.set(0, 0.25, 6.55);
+  volumeWorld.add(waterSurface);
+  for (const side of [-1, 1]) {
+    const jet = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(side * 1.55, 0.27, 6.55),
+      new THREE.Vector3(side * 1.05, 0.78, 6.55),
+      new THREE.Vector3(side * 0.45, 0.32, 6.55)
+    ]);
+    const stream = new THREE.Mesh(new THREE.TubeGeometry(jet, 16, 0.025, 6, false), basinWater);
+    stream.castShadow = true;
+    volumeWorld.add(stream);
+  }
+
   // Small site details give the model a human scale and a more complete frontage.
   const wood = material(0x71533d, 0.83);
   const warmMetal = material(0x4b4942, 0.62, 0.34);
@@ -1057,7 +1130,7 @@ function resizeVolume() {
   if (!volumeRenderer || !volumePanel.classList.contains("open")) return;
   const rect = document.getElementById("volumeStage").getBoundingClientRect();
   if (!rect.width || !rect.height) return;
-  volumeRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+  volumeRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
   volumeRenderer.setSize(rect.width, rect.height, false);
   volumeCamera.aspect = rect.width / rect.height;
   volumeCamera.updateProjectionMatrix();
@@ -1066,19 +1139,33 @@ function ensureVolumeRenderer() {
   if (volumeRenderer) return true;
   try {
     volumeRenderer = new THREE.WebGLRenderer({ canvas: document.getElementById("volumeCanvas"), alpha: true, antialias: true, powerPreference: "low-power" });
-    volumeRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+    volumeRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+    volumeRenderer.outputColorSpace = THREE.SRGBColorSpace;
+    volumeRenderer.toneMapping = THREE.ACESFilmicToneMapping;
+    volumeRenderer.toneMappingExposure = 1.08;
+    volumeRenderer.setClearColor(0x000000, 0);
     volumeRenderer.shadowMap.enabled = true;
     volumeRenderer.shadowMap.type = THREE.PCFSoftShadowMap;
     volumeScene = new THREE.Scene();
     volumeCamera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
     volumeCamera.position.set(8.8, 7, volumeDistance);
     volumeCamera.lookAt(0, 0.9, 0);
-    volumeScene.add(new THREE.HemisphereLight(0xffead4, 0x45403a, 2.15));
-    const light = new THREE.DirectionalLight(0xfff0d8, 3.3);
+    volumeScene.add(new THREE.HemisphereLight(0xffead4, 0x45403a, 1.7));
+    const light = new THREE.DirectionalLight(0xfff0d8, 3.1);
     light.position.set(-5, 10, 7);
     light.castShadow = true;
+    light.shadow.mapSize.set(2048, 2048);
+    light.shadow.camera.left = -14;
+    light.shadow.camera.right = 14;
+    light.shadow.camera.top = 14;
+    light.shadow.camera.bottom = -14;
+    light.shadow.camera.near = 0.5;
+    light.shadow.camera.far = 32;
+    light.shadow.bias = -0.00025;
+    light.shadow.normalBias = 0.025;
+    light.shadow.radius = 3;
     volumeScene.add(light);
-    const fill = new THREE.DirectionalLight(0x9fb5b0, 1.5);
+    const fill = new THREE.DirectionalLight(0x9fb5b0, 1.2);
     fill.position.set(7, 4, -5);
     volumeScene.add(fill);
     volumeWorld = new THREE.Group();
