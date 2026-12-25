@@ -839,10 +839,48 @@ function buildNovaModel() {
     }
   }
 
-  // Long brick wings and an elevated, folded roof frame.
+  // Main public wing and entrance portal.
   makeVolumeBox(volumeWorld, -4.15, 1.35, -0.2, 5.5, 2.25, 6.25, brick);
   makeVolumeBox(volumeWorld, 4.15, 1.35, -0.2, 5.5, 2.25, 6.25, brick);
   makeVolumeBox(volumeWorld, 0, 1.35, -0.35, 3.2, 2.25, 6.35, concrete);
+
+  // Side wings wrap a triangular central courtyard, following the project plan.
+  function addCourtyardWing(start, end, side) {
+    const dx = end[0] - start[0];
+    const dz = end[1] - start[1];
+    const length = Math.hypot(dx, dz);
+    const angle = -Math.atan2(dz, dx);
+    const group = new THREE.Group();
+    group.position.set((start[0] + end[0]) * 0.5, 0, (start[1] + end[1]) * 0.5);
+    group.rotation.y = angle;
+    const wall = new THREE.Mesh(new THREE.BoxGeometry(length, 2.45, 2.55), brick);
+    wall.position.y = 1.38;
+    wall.castShadow = true;
+    wall.receiveShadow = true;
+    group.add(wall);
+    const roof = new THREE.Mesh(new THREE.BoxGeometry(length + 0.24, 0.18, 2.9), roofMat);
+    roof.position.y = 2.69;
+    roof.castShadow = true;
+    roof.receiveShadow = true;
+    group.add(roof);
+    for (let bay = 0; bay < 6; bay += 1) {
+      const x = -length * 0.38 + bay * length * 0.152;
+      const pane = new THREE.Mesh(new THREE.BoxGeometry(0.92, 1.22, 0.045), glass);
+      pane.position.set(x, 1.08, side * 1.295);
+      group.add(pane);
+      for (const frameX of [-0.49, 0.49]) {
+        const mullionBar = new THREE.Mesh(new THREE.BoxGeometry(0.055, 1.3, 0.075), frame);
+        mullionBar.position.set(x + frameX, 1.08, side * 1.32);
+        group.add(mullionBar);
+      }
+      const sill = new THREE.Mesh(new THREE.BoxGeometry(1.02, 0.06, 0.08), frame);
+      sill.position.set(x, 0.43, side * 1.32);
+      group.add(sill);
+    }
+    volumeWorld.add(group);
+  }
+  addCourtyardWing([-6.75, 2.8], [0, -5.5], 1);
+  addCourtyardWing([6.75, 2.8], [0, -5.5], -1);
   const roofShape = new THREE.Shape();
   roofShape.moveTo(-7.1, 2.6);
   roofShape.lineTo(0, 4.2);
